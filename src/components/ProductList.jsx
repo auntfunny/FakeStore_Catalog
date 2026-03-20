@@ -1,15 +1,23 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import ProductCard from "./ProductCard";
 import FiltersMobile from "./FiltersMobile";
-import { useMediaQuery } from "../App";
+import { ApiLoadError, useMediaQuery } from "../App";
 import { Link } from "react-router-dom";
 import { ProductFilter } from "../App";
 import ProductCardSkeleton from "./ProductCardSkeleton";
+import ErrorLoadMessage from "./ErrorLoadMessage";
 
 function ProductList({ products, loading }) {
   const chooseFilter = useContext(ProductFilter);
+  const apiError = useContext(ApiLoadError);
   const [loadNum, setLoadNum] = useState(4);
   const isBigScreen = useMediaQuery("(min-width: 768px)");
+
+  useEffect(() => {
+    if(apiError){
+      setLoadNum(0);
+    }
+  }, [apiError]);
 
   const moreProducts = () => {
     setLoadNum((load) => load + 4);
@@ -39,12 +47,12 @@ function ProductList({ products, loading }) {
           </svg>
         </Link>
       </div>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6  md:gap-10 p-8 md:px-12 lg:w-7xl w-full">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6  md:gap-10 p-8 md:px-12 lg:max-w-7xl w-full">
         {loading ? (
           Array(4).fill().map((item, index) => (
             <ProductCardSkeleton key={index} />
           ))
-        ) : (
+        ) : apiError ? <ErrorLoadMessage /> :(
           displayedProducts.map((item) => (
             <ProductCard product={item} key={item.id} />
           ))

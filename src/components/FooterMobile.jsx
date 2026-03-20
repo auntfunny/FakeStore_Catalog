@@ -21,7 +21,7 @@ function FooterMobile() {
 
           <p>HOME</p>
         </Link>
-        <Link to="/filters" onClick={() => chooseFilter("")} className={`flex flex-col items-center gap-1 ${pathname.includes("filters") || pathname.includes("product") && "text-accBlue" }`}>
+        <Link to="/filters" onClick={() => chooseFilter("")} className={`flex flex-col items-center gap-1 ${pathname.includes("filters") || pathname.includes("product") ? "text-accBlue" : "" }`}>
           <svg
             width="24px"
             height="24px"
@@ -54,7 +54,7 @@ function FooterMobile() {
           </svg>
           <p>EXPLORE</p>
         </Link>
-        <Link className="flex flex-col items-center gap-1">
+        <Link to="/wishlist" className={`flex flex-col items-center gap-1 ${pathname.includes("wishlist")  && "text-accBlue" }`}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
@@ -66,7 +66,7 @@ function FooterMobile() {
 
           <p>WISHLIST</p>
         </Link>
-        <Link className="flex flex-col items-center gap-1">
+        <Link to="/profile" className={`flex flex-col items-center gap-1 ${pathname.includes("profile")  && "text-accBlue" }`}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"

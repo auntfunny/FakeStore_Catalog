@@ -3,11 +3,13 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import RatingStars from "../components/RatingStars";
 import BackButton from "../components/BackButton";
+import ErrorLoadMessage from "../components/ErrorLoadMessage";
 
 function Individual() {
   const { id } = useParams();
   const [loading, setLoading] = useState(true);
   const [selectedProduct, setSelectedProduct] = useState({});
+  const [apiError, setApiError] = useState(false);
 
   const formatter = new Intl.NumberFormat("en-US", {
     style: "currency",
@@ -24,6 +26,7 @@ function Individual() {
         setSelectedProduct(data);
       } catch (error) {
         console.error("Something went wrong", error);
+        setApiError(true);
       } finally {
         setLoading(false);
       }
@@ -36,7 +39,7 @@ function Individual() {
       <BackButton />
       {loading ? (
         <IndividualSkeleton />
-      ) : (
+      ) : apiError ? <ErrorLoadMessage /> : (
         <div className="flex flex-col md:flex-row items-center justify-center gap-8 text-accDark">
           <div className="w-xs lg:w-md bg-accbg1 rounded-lg p-2">
             <img src={selectedProduct.image} alt={selectedProduct.title} />

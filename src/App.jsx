@@ -9,14 +9,17 @@ import Footer from "./components/Footer";
 import Filters from "./pages/Filters";
 import Individual from "./pages/Individual";
 import Search from "./pages/Search";
+import PageNotFound from "./pages/PageNotFound";
 
 export const ProductFilter = createContext();
+export const ApiLoadError = createContext();
 
 function App() {
   const [products, setProducts] = useState([]);
   const [filterName, setFilterName] = useState("");
   const [searching, setSearching] = useState("");
   const [loading, setLoading] = useState(true);
+  const [apiError, setApiError] = useState(false);
   const isBigScreen = useMediaQuery("(min-width: 768px)");
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -29,6 +32,7 @@ function App() {
         setProducts(data);
       } catch (error) {
         console.error("Something went wrong: ", error);
+        setApiError(true);
       } finally {
         setLoading(false);
       }
@@ -46,28 +50,44 @@ function App() {
 
   const handleInput = (event) => {
     setSearching(event.target.value);
-  }
-  
+  };
+
   useEffect(() => {
-    if(searching && pathname !== "/search"){
-      navigate(`/search`)
+    if (searching && pathname !== "/search") {
+      navigate(`/search`);
     }
   }, [searching]);
 
   return (
     <>
       <ProductFilter value={chooseFilter}>
-        <Header handleInput={handleInput}/>
-        <Routes>
-          <Route path="/" element={<Home products={products} loading={loading} />}></Route>
-          <Route
-            path="/filters"
-            element={<Filters products={products} filterName={filterName} />}
-          ></Route>
-          <Route path="/product/:id" element={<Individual />}></Route>
-          <Route path="/search" element={<Search products={products} searching={searching}/>}></Route>
-        </Routes>
-        {isBigScreen ? <Footer handleInput={handleInput}s/> : <FooterMobile />}
+        <ApiLoadError value={apiError}>
+          <Header handleInput={handleInput} />
+          <Routes>
+            <Route
+              path="/"
+              element={<Home products={products} loading={loading} />}
+            ></Route>
+            <Route
+              path="/filters"
+              element={<Filters products={products} filterName={filterName} />}
+            ></Route>
+            <Route path="/product/:id" element={<Individual />}></Route>
+            <Route
+              path="/search"
+              element={<Search products={products} searching={searching} />}
+            ></Route>
+            <Route
+              path="*"
+              element={<PageNotFound />}
+            ></Route>
+          </Routes>
+          {isBigScreen ? (
+            <Footer handleInput={handleInput} />
+          ) : (
+            <FooterMobile />
+          )}
+        </ApiLoadError>
       </ProductFilter>
     </>
   );

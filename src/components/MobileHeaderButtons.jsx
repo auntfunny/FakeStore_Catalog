@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function MobileHeaderButtons({ toggleSearchBar }) {
   return (
     <div className="flex gap-6 text-accDark md:hidden">
@@ -18,7 +20,7 @@ function MobileHeaderButtons({ toggleSearchBar }) {
         </svg>
       </button>
 
-      <button type="button" className="relative hover:shadow p-1 rounded-lg">
+      <Link to="/cart" className="relative p-1">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -32,7 +34,7 @@ function MobileHeaderButtons({ toggleSearchBar }) {
           />
         </svg>
         <div className="absolute z-10 top-1 right-1 w-2 h-2 rounded-full bg-accBlue"></div>
-      </button>
+      </Link>
     </div>
   );
 }
