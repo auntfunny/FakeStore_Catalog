@@ -1,10 +1,10 @@
 import { createContext, useEffect, useState } from "react";
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import axios from "axios";
 import "./index.css";
 import Header from "./components/Header";
 import FooterMobile from "./components/FooterMobile";
 import Home from "./pages/Home";
-import axios from "axios";
 import Footer from "./components/Footer";
 import Filters from "./pages/Filters";
 import Individual from "./pages/Individual";
@@ -77,10 +77,7 @@ function App() {
               path="/search"
               element={<Search products={products} searching={searching} />}
             ></Route>
-            <Route
-              path="*"
-              element={<PageNotFound />}
-            ></Route>
+            <Route path="*" element={<PageNotFound />}></Route>
           </Routes>
           {isBigScreen ? (
             <Footer handleInput={handleInput} />
